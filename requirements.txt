@@ -1,0 +1,7 @@
+langchain
+langchain-community
+faiss-cpu
+streamlit
+pypdf2
+sentence-transformers
+openai  # For DeepSeek API integration (adjust if using a specific client)
