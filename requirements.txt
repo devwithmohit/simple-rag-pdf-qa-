@@ -1,7 +1,6 @@
-langchain
-langchain-community
-faiss-cpu
-streamlit
-pypdf2
-sentence-transformers
-openai  # For DeepSeek API integration (adjust if using a specific client)
+streamlit==1.41.1
+pypdf==5.1.0
+faiss-cpu==1.9.0.post1
+numpy==1.26.4
+requests==2.32.3
+fastembed==0.5.1

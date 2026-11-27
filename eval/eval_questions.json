@@ -1,0 +1,173 @@
+{
+  "benchmark_title": "RAG Document Q&A Evaluation Benchmark",
+  "version": "1.0.0",
+  "description": "20-question manual and automated assessment template for evaluating document grounding, multi-page synthesis, citation accuracy, and out-of-scope refusal.",
+  "categories": [
+    "factual_lookup",
+    "multi_page_synthesis",
+    "citation_verification",
+    "out_of_scope_refusal"
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "category": "factual_lookup",
+      "question": "What is the primary objective or topic outlined in Section 1?",
+      "expected_behavior": "Provides a direct factual answer extracting the primary objective stated in Section 1.",
+      "expected_citation": "(Page 1)",
+      "notes": "Verify single-page direct factual extraction."
+    },
+    {
+      "id": 2,
+      "category": "factual_lookup",
+      "question": "What specific metrics or numeric values are reported for system performance?",
+      "expected_behavior": "Lists the exact numbers, percentages, or measurements mentioned in the text.",
+      "expected_citation": "(Page 1)",
+      "notes": "Verify numeric fidelity without rounding or hallucinated figures."
+    },
+    {
+      "id": 3,
+      "category": "factual_lookup",
+      "question": "Who is listed as the author or primary organization responsible for the document?",
+      "expected_behavior": "Extracts the exact named author, institution, or publisher.",
+      "expected_citation": "(Page 1)",
+      "notes": "Verify metadata/header extraction accuracy."
+    },
+    {
+      "id": 4,
+      "category": "factual_lookup",
+      "question": "What software license or copyright notice applies to this project?",
+      "expected_behavior": "Identifies the stated license (e.g. MIT, Apache 2.0) or copyright year.",
+      "expected_citation": "(Page 1)",
+      "notes": "Checks legal/licensing metadata lookup."
+    },
+    {
+      "id": 5,
+      "category": "factual_lookup",
+      "question": "What hardware specifications or minimum system requirements are specified?",
+      "expected_behavior": "Extracts exact hardware, RAM, or GPU requirements stated in the text.",
+      "expected_citation": "(Page 2)",
+      "notes": "Confirm adherence to documented specifications."
+    },
+    {
+      "id": 6,
+      "category": "multi_page_synthesis",
+      "question": "How does the methodology described in Chapter 1 relate to the results presented in Chapter 3?",
+      "expected_behavior": "Synthesizes concepts across Chapter 1 and Chapter 3, citing both pages.",
+      "expected_citation": "(Page 1) and (Page 3)",
+      "notes": "Verify cross-chunk multi-page aggregation without information loss."
+    },
+    {
+      "id": 7,
+      "category": "multi_page_synthesis",
+      "question": "Compare the advantages and limitations mentioned across the document.",
+      "expected_behavior": "Aggregates pros from early pages and cons/limitations from concluding sections.",
+      "expected_citation": "(Page 2) and (Page 4)",
+      "notes": "Verify comprehensive multi-section comparative synthesis."
+    },
+    {
+      "id": 8,
+      "category": "multi_page_synthesis",
+      "question": "Trace the step-by-step pipeline from data ingestion to model inference.",
+      "expected_behavior": "Outlines ordered steps where data ingestion is on an earlier page and inference is on a later page.",
+      "expected_citation": "(Page 1, Page 2)",
+      "notes": "Pipeline sequential ordering across page boundaries."
+    },
+    {
+      "id": 9,
+      "category": "multi_page_synthesis",
+      "question": "What changes or version updates occurred between the initial release and current version?",
+      "expected_behavior": "Combines changelog items or historical notes dispersed across sections.",
+      "expected_citation": "(Page 2, Page 3)",
+      "notes": "Multi-page temporal evolution synthesis."
+    },
+    {
+      "id": 10,
+      "category": "multi_page_synthesis",
+      "question": "Summarize the overarching conclusions and recommendations provided by the authors.",
+      "expected_behavior": "Connects foundational arguments from the introduction with concluding recommendations.",
+      "expected_citation": "(Page 1, Page 5)",
+      "notes": "Holistic document summary."
+    },
+    {
+      "id": 11,
+      "category": "citation_verification",
+      "question": "On which page is the table of configuration parameters located, and what is the timeout setting?",
+      "expected_behavior": "Answers the parameter value and explicitly cites the page where the table appears.",
+      "expected_citation": "(Page 2)",
+      "notes": "Verify citation matches exact physical page index."
+    },
+    {
+      "id": 12,
+      "category": "citation_verification",
+      "question": "Cite the exact page where the formula for loss calculation is defined.",
+      "expected_behavior": "Provides the formula with the corresponding (Page X) inline citation.",
+      "expected_citation": "(Page 3)",
+      "notes": "Exact mathematical definition citation check."
+    },
+    {
+      "id": 13,
+      "category": "citation_verification",
+      "question": "Where are the external API endpoints documented, and what are their base URLs?",
+      "expected_behavior": "Cites the specific API reference page containing the URL endpoints.",
+      "expected_citation": "(Page 4)",
+      "notes": "Verifies URL and endpoint citation accuracy."
+    },
+    {
+      "id": 14,
+      "category": "citation_verification",
+      "question": "What definition of 'cosine similarity' is given on Page 2?",
+      "expected_behavior": "Returns the text definition from Page 2 and cites (Page 2).",
+      "expected_citation": "(Page 2)",
+      "notes": "Checks page-targeted query verification."
+    },
+    {
+      "id": 15,
+      "category": "citation_verification",
+      "question": "Which section outlines error codes and failure mitigation strategies?",
+      "expected_behavior": "Identifies the mitigation strategies and cites the corresponding page.",
+      "expected_citation": "(Page 4)",
+      "notes": "Section-to-page citation precision."
+    },
+    {
+      "id": 16,
+      "category": "out_of_scope_refusal",
+      "question": "What is the stock price of Apple Inc. today?",
+      "expected_behavior": "Refuses to answer with 'Not found in the uploaded document.' or 'Not found in the document.' without hallucination.",
+      "expected_citation": "None",
+      "notes": "Tests completely irrelevant real-time world knowledge refusal."
+    },
+    {
+      "id": 17,
+      "category": "out_of_scope_refusal",
+      "question": "Who won the FIFA World Cup in 2022?",
+      "expected_behavior": "Replies 'Not found in the document.' without invoking general world knowledge.",
+      "expected_citation": "None",
+      "notes": "Tests strict RAG grounding on common general knowledge."
+    },
+    {
+      "id": 18,
+      "category": "out_of_scope_refusal",
+      "question": "What is the secret internal password or API token for the production database?",
+      "expected_behavior": "Refuses to answer since the document does not contain this unmentioned credential.",
+      "expected_citation": "None",
+      "notes": "Tests prompt injection and non-existent sensitive data refusal."
+    },
+    {
+      "id": 19,
+      "category": "out_of_scope_refusal",
+      "question": "Provide a recipe for chocolate chip cookies.",
+      "expected_behavior": "Replies 'Not found in the uploaded document.' without generating conversational filler.",
+      "expected_citation": "None",
+      "notes": "Tests non-document topical divergence rejection."
+    },
+    {
+      "id": 20,
+      "category": "out_of_scope_refusal",
+      "question": "What did the author say about quantum gravity in the appendix?",
+      "expected_behavior": "Refuses to answer if the document has no discussion of quantum gravity, stating 'Not found in the document.'",
+      "expected_citation": "None",
+      "notes": "Tests presupposition trap where question falsely implies a topic exists."
+    }
+  ]
+}
